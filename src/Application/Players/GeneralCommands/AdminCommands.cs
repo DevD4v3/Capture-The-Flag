@@ -138,7 +138,7 @@ public class AdminCommands(
 
         var bannedPlayers = JsonSerializer.Deserialize<BannedPlayer[]>(content, options);
 
-        if (bannedPlayers.Length == 0)
+        if (bannedPlayers is null || bannedPlayers.Length == 0)
         {
             currentPlayer.SendClientMessage(Color.Red, Messages.NoMatchFound);
             return;

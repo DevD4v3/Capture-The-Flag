@@ -23,7 +23,7 @@ public class GunGameSystem(
         if (!IsEnabled)
             return;
 
-        var playerProgression = player.GetComponent<PlayerProgression>();
+        var playerProgression = player.GetRequiredComponent<PlayerProgression>();
         player.GiveWeapon(Weapon.Knife, 1);
 
         IWeapon weapon = weaponProgression.GetWeapon(playerProgression.WeaponLevel);
@@ -36,8 +36,8 @@ public class GunGameSystem(
         if (!IsEnabled || killer is null)
             return;
 
-        var killerProgression = killer.GetComponent<PlayerProgression>();
-        var victimProgression = victim.GetComponent<PlayerProgression>();
+        var killerProgression = killer.GetRequiredComponent<PlayerProgression>();
+        var victimProgression = victim.GetRequiredComponent<PlayerProgression>();
         var gunGame = new GunGame(weaponProgression, gunGameSession.KillsRequiredPerLevel);
 
         IWeapon expectedWeapon = weaponProgression.GetWeapon(killerProgression.WeaponLevel);
@@ -134,7 +134,7 @@ public class GunGameSystem(
 
         foreach (Player player in players)
         {
-            player.GetComponent<PlayerProgression>().Reset();
+            player.GetRequiredComponent<PlayerProgression>().Reset();
             player.ResetWeapons();
             player.GiveWeapon(Weapon.Knife, 1);
             player.GiveWeapon(initialWeapon.Id, IWeapon.UnlimitedAmmo);
@@ -166,9 +166,9 @@ public class GunGameSystem(
 
     private static void RestorePlayerWeapons(Player player)
     {
-        player.GetComponent<PlayerProgression>().Reset();
+        player.GetRequiredComponent<PlayerProgression>().Reset();
         player.ResetWeapons();
-        var weaponSelection = player.GetComponent<WeaponSelectionComponent>();
+        var weaponSelection = player.GetRequiredComponent<WeaponSelectionComponent>();
         WeaponPack selectedWeapons = weaponSelection.SelectedWeapons;
 
         foreach (IWeapon weapon in selectedWeapons)

@@ -11,6 +11,6 @@ public class FakePlayer3 : Player
     public override T GetComponent<T>()
     {
         var accountComponent = new AccountComponent(new PlayerInfo(), IsAuthenticated);
-        return accountComponent as T;
+        return (T)(object)accountComponent;
     }
 }

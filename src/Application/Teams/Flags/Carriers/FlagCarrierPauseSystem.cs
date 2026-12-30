@@ -47,7 +47,7 @@ public class FlagCarrierPauseSystem(
             if (!player.IsComponentAlive)
                 return;
 
-            var pauseTimerReference = player.GetComponent<PauseTimerReference>();
+            var pauseTimerReference = player.GetRequiredComponent<PauseTimerReference>();
             timerService.Stop(pauseTimerReference.Value);
             pauseTimerReference.Destroy();
 

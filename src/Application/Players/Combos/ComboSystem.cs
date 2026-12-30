@@ -67,15 +67,17 @@ public class ComboSystem : ISystem
             return;
         }
 
-        string selectedItemName = response.Item.Columns[0];
+        string selectedItemName = response.Item!.Columns[0];
         ICombo selectedCombo = _combos.First(combo => combo.Name == selectedItemName);
         PlayerStatsPerRound playerStats = player.GetRequiredInfo().StatsPerRound;
+
         if (playerStats.HasInsufficientCoins(selectedCombo.RequiredCoins))
         {
             player.SendClientMessage(Color.Red, Messages.InsufficientCoins);
             await ShowCombos(player);
             return;
         }
+
         await GiveComboToPlayer(player, selectedCombo);
     }
 

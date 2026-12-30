@@ -3,7 +3,7 @@
 public static class ClassSelectionExtensions
 {
     public static bool IsInClassSelection(this Player player)
-        => player.GetComponent<ClassSelectionComponent>().IsInClassSelection;
+        => player.GetRequiredComponent<ClassSelectionComponent>().IsInClassSelection;
 
     public static bool IsNotInClassSelection(this Player player)
         => !player.IsInClassSelection();
@@ -12,10 +12,10 @@ public static class ClassSelectionExtensions
         => !player.IsInClassSelection();
 
     public static void EnableClassSelection(this Player player)
-        => player.GetComponent<ClassSelectionComponent>().IsInClassSelection = true;
+        => player.GetRequiredComponent<ClassSelectionComponent>().IsInClassSelection = true;
 
     public static void DisableClassSelection(this Player player)
-        => player.GetComponent<ClassSelectionComponent>().IsInClassSelection = false;
+        => player.GetRequiredComponent<ClassSelectionComponent>().IsInClassSelection = false;
 
     public static void RedirectToClassSelection(this Player player)
     {

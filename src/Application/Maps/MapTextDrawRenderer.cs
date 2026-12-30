@@ -45,6 +45,11 @@ public class MapTextDrawRenderer
         _loadTime.Text = loadTime.GameText;
     }
 
+    [MemberNotNull(
+        nameof(_mapName),
+        nameof(_timer),
+        nameof(_timeLeft),
+        nameof(_loadTime))]
     private void Initialize()
     {
         _mapName = _worldService.CreateTextDraw(new Vector2(140.000000f, 399.000000f), string.Empty);

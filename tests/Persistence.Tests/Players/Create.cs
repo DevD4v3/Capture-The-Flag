@@ -25,7 +25,7 @@ public class CreatePlayer
 
         // Act
         playerRepository.Create(playerInfo);
-        PlayerInfo actual = playerRepository.GetOrDefault(playerInfo.Name);
+        PlayerInfo actual = playerRepository.GetOrDefault(playerInfo.Name)!;
 
         // Asserts
         actual.AccountId.Should().BeGreaterThan(0);

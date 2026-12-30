@@ -55,7 +55,7 @@ public class WeaponCatalogTests
     {
         // Arrange
         var catalog = new TestWeaponCatalog();
-        string weaponName = default;
+        string weaponName = default!;
 
         // Act
         Action act = () => catalog.GetByName(weaponName);

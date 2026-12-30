@@ -16,5 +16,5 @@ public static class PlayerPauseExtensions
     /// otherwise, <see langword="false"/>.
     /// </returns>
     public static bool IsPaused(this Player player)
-        => player.GetComponent<PlayerDataComponent>().IsPaused;
+        => player.GetRequiredComponent<PlayerDataComponent>().IsPaused;
 }

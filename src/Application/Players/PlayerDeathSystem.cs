@@ -5,13 +5,13 @@ public class PlayerDeathSystem(IWorldService worldService) : ISystem
     [Event]
     public void OnPlayerConnect(Player player)
     {
-        worldService.SendDeathMessage(killer: null, player, Weapon.Connect);
+        worldService.SendDeathMessage(killer: null!, player, Weapon.Connect);
     }
 
     [Event]
     public void OnPlayerDisconnect(Player player, DisconnectReason reason) 
     {
-        worldService.SendDeathMessage(killer: null, player, Weapon.Disconnect);
+        worldService.SendDeathMessage(killer: null!, player, Weapon.Disconnect);
     }
 
     [Event]

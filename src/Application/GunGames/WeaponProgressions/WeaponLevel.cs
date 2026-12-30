@@ -40,7 +40,7 @@ public readonly struct WeaponLevel
     public bool Equals(WeaponLevel other)
         => Value == other.Value;
 
-    public override bool Equals(object obj)
+    public override bool Equals(object? obj)
         => obj is WeaponLevel other && Equals(other);
 
     public override int GetHashCode()

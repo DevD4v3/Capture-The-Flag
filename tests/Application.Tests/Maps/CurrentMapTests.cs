@@ -6,7 +6,7 @@ public class CurrentMapTests
     public void Constructor_WhenMapIsNull_ShouldThrowArgumentNullException()
     {
         // Arrange
-        IMap map = default;
+        IMap map = default!;
         List<SpawnLocation> spawnLocations = [SpawnLocation.Empty];
         FlagLocations flagLocations = FlagLocations.Empty;
 
@@ -27,7 +27,7 @@ public class CurrentMapTests
     {
         // Arrange
         IMap map = new FakeMap();
-        List<SpawnLocation> alphaTeamLocations = default;
+        List<SpawnLocation> alphaTeamLocations = default!;
         List<SpawnLocation> betaTeamLocations = [SpawnLocation.Empty];
         FlagLocations flagLocations = FlagLocations.Empty;
 
@@ -48,7 +48,7 @@ public class CurrentMapTests
     {
         // Arrange
         IMap map = new FakeMap();
-        List<SpawnLocation> betaTeamLocations = default;
+        List<SpawnLocation> betaTeamLocations = default!;
         List<SpawnLocation> alphaTeamLocations = [SpawnLocation.Empty];
         FlagLocations flagLocations = FlagLocations.Empty;
 
@@ -71,7 +71,7 @@ public class CurrentMapTests
         IMap map = new FakeMap();
         List<SpawnLocation> betaTeamLocations = [SpawnLocation.Empty];
         List<SpawnLocation> alphaTeamLocations = [SpawnLocation.Empty];
-        FlagLocations flagLocations = default;
+        FlagLocations flagLocations = default!;
 
         // Act
         Action act = () =>

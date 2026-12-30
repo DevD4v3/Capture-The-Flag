@@ -7,7 +7,7 @@ public class PlayerNameTests
     {
         // Arrange
         var player = new PlayerInfo();
-        string name = default;
+        string name = default!;
 
         // Act
         Action act = () => player.SetName(name);

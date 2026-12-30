@@ -18,10 +18,10 @@ public class PlayerSpawnLockMiddleware(
     /// <see langword="false"/> if spawning from class selection is blocked;
     /// otherwise, proceeds to the next middleware or action.
     /// </returns>
-    public object Invoke(EventContext context)
+    public object? Invoke(EventContext context)
     {
         EntityId playerId = (EntityId)context.Arguments[0];
-        Player player = entityManager.GetComponent<Player>(playerId);
+        Player player = entityManager.GetRequiredComponent<Player>(playerId);
         if (player.IsUnauthenticated())
         {
             player.SendClientMessage(Color.Red, Messages.LoginOrRegisterToContinue);

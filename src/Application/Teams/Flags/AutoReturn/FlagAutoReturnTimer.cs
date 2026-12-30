@@ -9,8 +9,8 @@ public class FlagAutoReturnTimer(
     TeamPickupService teamPickupService,
     FlagAutoReturnSettings flagAutoReturnSettings)
 {
-    private TimerReference _alphaTeamTimer;
-    private TimerReference _betaTeamTimer;
+    private TimerReference? _alphaTeamTimer;
+    private TimerReference? _betaTeamTimer;
 
     public void Start(Team team)
     {

@@ -22,7 +22,7 @@ public class GunGameWeaponEnforcer(
             currentWeapon == Weapon.Parachute)
             return;
 
-        var playerProgression = player.GetComponent<PlayerProgression>();
+        var playerProgression = player.GetRequiredComponent<PlayerProgression>();
         Weapon expectedWeapon = weaponProgression.GetWeapon(playerProgression.WeaponLevel).Id;
 
         if (currentWeapon == expectedWeapon)

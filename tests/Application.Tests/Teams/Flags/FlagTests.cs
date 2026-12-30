@@ -67,7 +67,7 @@ public class FlagTests
     {
         // Arrange
         var flag = CreateFlag();
-        Player player = default;
+        Player player = default!;
 
         // Act
         Action act = () => flag.Capture(player);
@@ -148,7 +148,7 @@ public class FlagTests
     {
         // Arrange
         var flag = CreateFlag();
-        Player player = default;
+        Player player = default!;
 
         // Act
         Action act = () => flag.Take(player);

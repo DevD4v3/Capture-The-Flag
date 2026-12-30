@@ -26,7 +26,7 @@ public class MapInfoServiceTests
         // Arrange
         IMap initialMap = new FakeMap();
         var service = new MapInfoService(initialMap, TestPaths.Maps);
-        IMap map = default;
+        IMap map = default!;
 
         // Act
         Action act = () => service.Load(map);

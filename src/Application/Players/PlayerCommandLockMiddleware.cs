@@ -17,10 +17,10 @@ public class PlayerCommandLockMiddleware(
     /// <see langword="true"/> if any condition is met to block the command.
     /// Otherwise, it proceeds to the next middleware or action.
     /// </returns>
-    public object Invoke(EventContext context)
+    public object? Invoke(EventContext context)
     {
         EntityId playerId = (EntityId)context.Arguments[0];
-        Player player = entityManager.GetComponent<Player>(playerId);
+        Player player = entityManager.GetRequiredComponent<Player>(playerId);
 
         if (player.IsUnauthenticated())
         {

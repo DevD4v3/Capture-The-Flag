@@ -4,7 +4,7 @@
     public static class Entrypoint
     {
         private static readonly global::CTF.Host.Startup _startup = new();
-        private static SampSharp.OpenMp.Core.StartupContext _context;
+        private static SampSharp.OpenMp.Core.StartupContext? _context;
         [global::System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute]
         public static void Initialize(SampSharp.OpenMp.Core.SampSharpInitParams inf)
         {

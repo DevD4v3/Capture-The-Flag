@@ -66,6 +66,15 @@ public class TeamTextDrawRenderer
         }
     }
 
+    [MemberNotNull(
+        nameof(_redFlag),
+        nameof(_blueFlag),
+        nameof(_alphaScore),
+        nameof(_betaScore),
+        nameof(_redRic),
+        nameof(_blueRic),
+        nameof(_alphaTeamMembers),
+        nameof(_betaTeamMembers))]
     private void Initialize()
     {
         _redFlag = _worldService.CreateTextDraw(new Vector2(-6.000000f, 302.000000f), string.Empty);

@@ -3,7 +3,6 @@
 public class FakePlayer
 {
     private const int NoSkin = -1;
-    public FakePlayer() => Id = PlayerIdValueGenerator.Instance.Next();
     public FakePlayer(string name, string passwordHash)
     {
         Id = PlayerIdValueGenerator.Instance.Next();

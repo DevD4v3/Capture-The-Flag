@@ -29,7 +29,11 @@ internal class PlayerRepository(
         command.Parameters.AddWithValue("@rank_id",           player.RankId);
         command.Parameters.AddWithValue("@created_at",        player.CreatedAt);
         command.Parameters.AddWithValue("@last_connection",   player.LastConnection);
-        int id = (int)(ulong)command.ExecuteScalar();
+
+        object result = command.ExecuteScalar() 
+            ?? throw new InvalidOperationException("Failed to retrieve the created player's ID.");
+
+        int id = checked((int)(ulong)result);
 
         // The Account ID is immutable and lacks a public setter; Reflection is used to modify it.
         player.SetValue(value: id, propertyName: nameof(PlayerInfo.AccountId));
@@ -46,7 +50,7 @@ internal class PlayerRepository(
         return reader.HasRows;
     }
 
-    public PlayerInfo GetOrDefault(string name)
+    public PlayerInfo? GetOrDefault(string name)
     {
         using var connection = new MySqlConnection(settings.ConnectionString);
         connection.Open();

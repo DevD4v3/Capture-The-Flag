@@ -4,10 +4,10 @@ public class TeamPickupService
 {
     private readonly MapInfoService _mapInfoService;
     private readonly IWorldService _worldService;
-    private Pickup _redFlagPickup;
-    private Pickup _blueFlagPickup;
-    private Pickup _redExteriorMarker;
-    private Pickup _blueExteriorMarker;
+    private Pickup? _redFlagPickup;
+    private Pickup? _blueFlagPickup;
+    private Pickup? _redExteriorMarker;
+    private Pickup? _blueExteriorMarker;
 
     public TeamPickupService(MapInfoService mapInfoService, IWorldService worldService)
     {

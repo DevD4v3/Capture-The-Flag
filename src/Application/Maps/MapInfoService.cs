@@ -24,6 +24,7 @@ public class MapInfoService
     /// </summary>
     /// <param name="map">The map to load.</param>
     /// <exception cref="ArgumentNullException"></exception>
+    [MemberNotNull(nameof(_currentMap))]
     public void Load(IMap map)
     {
         ArgumentNullException.ThrowIfNull(map);

@@ -44,7 +44,7 @@ public class WeaponCatalogSystem(
 
         foreach (Player currentPlayer in entityManager.GetComponents<Player>())
         {
-            var weaponSelection = currentPlayer.GetComponent<WeaponSelectionComponent>();
+            var weaponSelection = currentPlayer.GetRequiredComponent<WeaponSelectionComponent>();
             WeaponPack selectedWeapons = weaponSelection.SelectedWeapons;
 
             // Ensure the player's weapon pack only contains weapons

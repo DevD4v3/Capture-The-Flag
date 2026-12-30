@@ -2,7 +2,7 @@
 
 public class MapCollection
 {
-    private Map[] _maps;
+    private Map[] _maps = [];
 
     public MapCollection(string mapsPath)
     {
@@ -31,8 +31,9 @@ public class MapCollection
 
     public Result<IMap> GetByName(string mapName)
     {
-        Map map = _maps
+        Map? map = _maps
             .FirstOrDefault(map => map.Name.Equals(mapName, StringComparison.OrdinalIgnoreCase));
+
         return map is null ?
             Result.Failure(Messages.MapNotFound) :
             Result.Success<IMap>(map);
@@ -46,8 +47,8 @@ public class MapCollection
 
     private class Map : IMap
     {
-        public int Id { get; init; }
-        public string Name { get; init; }
+        public required int Id { get; init; }
+        public required string Name { get; init; }
     }
 
     private void LoadFromDirectory(string mapsPath)

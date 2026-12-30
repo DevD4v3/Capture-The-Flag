@@ -2,10 +2,10 @@
 
 public class TeamSounds
 {
-    private string _flagDropped;
-    private string _flagReturned;
-    private string _flagTaken;
-    private string _teamScores;
+    private readonly string _flagDropped;
+    private readonly string _flagReturned;
+    private readonly string _flagTaken;
+    private readonly string _teamScores;
 
     public static readonly TeamSounds None;
     public static readonly TeamSounds Alpha;
@@ -16,26 +16,39 @@ public class TeamSounds
         var reader = new EnvReader();
         var defaultValue = string.Empty;
 
-        Alpha = new()
-        {
-            _flagDropped  = reader.EnvString("RedFlagDroppedUrl",  defaultValue),
-            _flagReturned = reader.EnvString("RedFlagReturnedUrl", defaultValue),
-            _flagTaken    = reader.EnvString("RedFlagTakenUrl",    defaultValue),
-            _teamScores   = reader.EnvString("RedTeamScoresUrl",   defaultValue)
-        };
+        Alpha = new(
+            flagDropped: reader.EnvString("RedFlagDroppedUrl", defaultValue),
+            flagReturned: reader.EnvString("RedFlagReturnedUrl", defaultValue),
+            flagTaken: reader.EnvString("RedFlagTakenUrl", defaultValue),
+            teamScores: reader.EnvString("RedTeamScoresUrl", defaultValue)
+        );
 
-        Beta = new()
-        {
-            _flagDropped  = reader.EnvString("BlueFlagDroppedUrl",  defaultValue),
-            _flagReturned = reader.EnvString("BlueFlagReturnedUrl", defaultValue),
-            _flagTaken    = reader.EnvString("BlueFlagTakenUrl",    defaultValue),
-            _teamScores   = reader.EnvString("BlueTeamScoresUrl",   defaultValue)
-        };
+        Beta = new(
+            flagDropped: reader.EnvString("BlueFlagDroppedUrl", defaultValue),
+            flagReturned: reader.EnvString("BlueFlagReturnedUrl", defaultValue),
+            flagTaken: reader.EnvString("BlueFlagTakenUrl", defaultValue),
+            teamScores: reader.EnvString("BlueTeamScoresUrl", defaultValue)
+        );
 
-        None = new();
+        None = new(
+            flagDropped: defaultValue,
+            flagReturned: defaultValue,
+            flagTaken: defaultValue,
+            teamScores: defaultValue
+        );
     }
 
-    private TeamSounds() { }
+    private TeamSounds(
+        string flagDropped,
+        string flagReturned,
+        string flagTaken,
+        string teamScores)
+    {
+        _flagDropped = flagDropped;
+        _flagReturned = flagReturned;
+        _flagTaken = flagTaken;
+        _teamScores = teamScores;
+    }
 
     /// <summary>
     /// Plays the sound when the team's flag is taken.

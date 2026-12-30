@@ -14,8 +14,10 @@ public static class DatabaseProviderExtensions
             { "MariaDb",  () => services.AddPersistenceMariaDBServices(configuration, sqlPath) },
         };
 
-        string selectedProvider = configuration["DatabaseProvider"];
-        if (providers.TryGetValue(selectedProvider, out Action addPersistenceServices))
+        string selectedProvider = configuration["DatabaseProvider"]
+            ?? throw new InvalidOperationException("Configuration value 'DatabaseProvider' is missing.");
+
+        if (providers.TryGetValue(selectedProvider, out Action? addPersistenceServices))
         {
             addPersistenceServices();
             Console.WriteLine($"[CTF.Host:INFO] This database provider has been selected: {selectedProvider}");

@@ -29,6 +29,11 @@ public class ClassSelectionTextDrawRenderer
         _blueCommandListBox.Hide(player);
     }
 
+    [MemberNotNull(
+        nameof(_gameModeTitle),
+        nameof(_gameModeDescription),
+        nameof(_commandList),
+        nameof(_blueCommandListBox))]
     private void Initialize()
     {
         _gameModeTitle = _worldService.CreateTextDraw(new Vector2(483.000000f, 4.000000f), string.Empty);

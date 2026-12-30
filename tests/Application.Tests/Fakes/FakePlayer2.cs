@@ -8,6 +8,6 @@ public class FakePlayer2 : Player
 
     public override T GetComponent<T>()
     {
-        return null;
+        return null!;
     }
 }

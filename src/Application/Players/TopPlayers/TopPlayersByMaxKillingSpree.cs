@@ -2,6 +2,6 @@
 
 public class TopPlayersByMaxKillingSpree
 {
-    public string PlayerName { get; init; }
-    public int MaxKillingSpree { get; init; }
+    public required string PlayerName { get; init; }
+    public required int MaxKillingSpree { get; init; }
 }
