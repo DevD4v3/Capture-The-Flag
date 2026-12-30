@@ -27,7 +27,7 @@ public class AntiCBugSystem(
         if (player.State != PlayerState.OnFoot)
             return;
 
-        var lastFiredTimeComponent = player.GetComponent<LastFiredTimeComponent>();
+        var lastFiredTimeComponent = player.GetRequiredComponent<LastFiredTimeComponent>();
         if (player.SpecialAction != SpecialAction.Duck && 
             KeyUtils.HasPressed(newKeys, oldKeys, Keys.Fire))
         {

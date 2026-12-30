@@ -33,7 +33,7 @@ public class WeaponPackTests
     {
         // Arrange
         var weapons = new WeaponPack();
-        IWeapon weapon = default;
+        IWeapon weapon = default!;
 
         // Act
         Action act = () => weapons.Add(weapon);

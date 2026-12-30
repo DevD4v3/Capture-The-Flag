@@ -7,7 +7,7 @@ public class AccountSystem(
     [Event]
     public async Task OnPlayerConnect(Player player)
     {
-        PlayerInfo playerInfo = playerRepository.GetOrDefault(player.Name);
+        PlayerInfo? playerInfo = playerRepository.GetOrDefault(player.Name);
 
         if (playerInfo is null)
         {

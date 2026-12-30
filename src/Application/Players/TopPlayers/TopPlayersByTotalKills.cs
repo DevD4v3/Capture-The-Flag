@@ -2,7 +2,7 @@
 
 public class TopPlayersByTotalKills
 {
-    public string PlayerName { get; init; }
-    public int TotalKills { get; init; }
-    public RankId Rank { get; init; }
+    public required string PlayerName { get; init; }
+    public required int TotalKills { get; init; }
+    public required RankId Rank { get; init; }
 }

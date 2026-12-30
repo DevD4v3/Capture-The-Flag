@@ -11,7 +11,7 @@ public class PlayerLeveledDown(
 
     public void Handle(KillContext context)
     {
-        var victimProgression = context.Victim.GetComponent<PlayerProgression>();
+        var victimProgression = context.Victim.GetRequiredComponent<PlayerProgression>();
         IWeapon newWeapon = weaponProgression.GetWeapon(victimProgression.WeaponLevel);
         context.Victim.ResetWeapons(); 
         context.Victim.GiveWeapon(Weapon.Knife, 1); 

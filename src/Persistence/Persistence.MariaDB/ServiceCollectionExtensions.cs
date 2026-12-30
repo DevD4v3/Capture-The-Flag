@@ -9,7 +9,7 @@ public static class PersistenceMariaDBServicesExtensions
     {
         var mariadbSettings = configuration
             .GetRequiredSection("MariaDB")
-            .Get<MariaDbSettings>();
+            .Get<MariaDbSettings>() ?? throw new InvalidOperationException("Unable to bind MariaDB configuration.");
 
         var connectionString = new MySqlConnectionStringBuilder()
         {
@@ -25,7 +25,7 @@ public static class PersistenceMariaDBServicesExtensions
                 .AddSingleton<IPlayerRepository, PlayerRepository>()
                 .AddSingleton<ITopPlayersRepository, TopPlayersRepository>();
 
-        var sqlPath = Path.Combine(sqlBasePath, typeof(PersistenceMariaDBServicesExtensions).Namespace, "sql");
+        var sqlPath = Path.Combine(sqlBasePath, typeof(PersistenceMariaDBServicesExtensions).Namespace!, "sql");
         ISqlCollection sqlCollection = new YeSqlLoader()
             .Exclude("schema.sql", "seed_data.sql")
             .LoadFromDirectories(sqlPath);

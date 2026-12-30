@@ -14,7 +14,7 @@ public class HandleFlagInteractionTests
     {
         // Arrange
         Team alphaTeam = Team.Alpha;
-        Player flagPicker = default;
+        Player flagPicker = default!;
 
         // Act
         Action act = () => alphaTeam.HandleFlagInteraction(flagPicker);

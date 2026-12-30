@@ -21,7 +21,7 @@ public class SqliteRepositoryManager : IRepositoryManager
 
         var sqlFile = Path.Combine(
             TestPaths.Sql, 
-            typeof(PersistenceSQLiteServicesExtensions).Namespace, 
+            typeof(PersistenceSQLiteServicesExtensions).Namespace!, 
             "sql",
             "seed_data.sql"
         );

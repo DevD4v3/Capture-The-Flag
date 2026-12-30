@@ -11,10 +11,10 @@ public class MapRotationService(
     FlagStateResetter flagStateResetter,
     TeamBalancer teamBalancer)
 {
-    private LoadTime _loadTime;
-    private TimerReference _timerReference;
+    private LoadTime? _loadTime;
+    private TimerReference? _timerReference;
     private bool _isMapLoading;
-    private IMap _forcedNextMap;
+    private IMap? _forcedNextMap;
     private readonly TimeLeft _timeLeft = new();
     public TimeLeft TimeLeft => _timeLeft;
     public bool IsMapLoading => _isMapLoading;
@@ -22,8 +22,8 @@ public class MapRotationService(
 
     public delegate void LoadingMapEventHandler();
     public delegate void LoadedMapEventHandler();
-    public event LoadingMapEventHandler LoadingMapEvent;
-    public event LoadedMapEventHandler LoadedMapEvent;
+    public event LoadingMapEventHandler? LoadingMapEvent;
+    public event LoadedMapEventHandler? LoadedMapEvent;
 
     public void ForceNextMap(IMap map)
     {
@@ -50,7 +50,7 @@ public class MapRotationService(
     {
         if (_timeLeft.IsCompleted())
         {
-            _loadTime.Decrease();
+            _loadTime!.Decrease();
             mapTextDrawRenderer.UpdateLoadTime(_loadTime);
             return;
         }

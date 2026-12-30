@@ -70,7 +70,7 @@ public class PlayerCoinsSystem(
     [RequiresMinimumRole(RoleId.VIP)]
     public void GiveMeCoins(Player currentPlayer) 
     {
-        var waitTimeComponent = currentPlayer.GetComponent<WaitTimeComponent>();
+        var waitTimeComponent = currentPlayer.GetRequiredComponent<WaitTimeComponent>();
         if (waitTimeComponent.Value > unixTimeSeconds.Value)
         {
             var message = Smart.Format(Messages.TimeRequiredToReuseCommand, new 

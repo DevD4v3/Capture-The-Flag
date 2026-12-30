@@ -4,8 +4,8 @@ public class TeamIconService
 {
     private readonly MapInfoService _mapInfoService;
     private readonly IStreamerService _streamerService;
-    private DynamicMapIcon _redMapIcon;
-    private DynamicMapIcon _blueMapIcon;
+    private DynamicMapIcon? _redMapIcon;
+    private DynamicMapIcon? _blueMapIcon;
 
     public TeamIconService(MapInfoService mapInfoService, IStreamerService streamerService)
     {

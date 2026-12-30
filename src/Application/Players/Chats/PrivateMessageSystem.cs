@@ -14,7 +14,7 @@ public class PrivateMessageSystem(IEntityManager entityManager) : ISystem
             return;
         }
 
-        var privateMessageComponent = receiver.GetComponent<PrivateMessageComponent>();
+        var privateMessageComponent = receiver.GetRequiredComponent<PrivateMessageComponent>();
         if (privateMessageComponent.IsBlocked) 
         {
             sender.SendClientMessage(Color.Red, Messages.PrivateMessagesBlocked);
@@ -48,7 +48,7 @@ public class PrivateMessageSystem(IEntityManager entityManager) : ISystem
     [PlayerCommand("blockpm")]
     public void Block(Player player)
     {
-        var privateMessageComponent = player.GetComponent<PrivateMessageComponent>();
+        var privateMessageComponent = player.GetRequiredComponent<PrivateMessageComponent>();
         privateMessageComponent.IsBlocked = true;
         player.SendClientMessage(Color.Yellow, Messages.PrivateMessagesDisabled);
         player.PlaySound(1139);
@@ -57,7 +57,7 @@ public class PrivateMessageSystem(IEntityManager entityManager) : ISystem
     [PlayerCommand("unblockpm")]
     public void Unblock(Player player)
     {
-        var privateMessageComponent = player.GetComponent<PrivateMessageComponent>();
+        var privateMessageComponent = player.GetRequiredComponent<PrivateMessageComponent>();
         privateMessageComponent.IsBlocked = false;
         player.SendClientMessage(Color.Yellow, Messages.PrivateMessagesEnabled);
         player.PlaySound(1139);

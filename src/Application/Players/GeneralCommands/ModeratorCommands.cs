@@ -109,7 +109,7 @@ public class ModeratorCommands(IWorldService worldService) : ISystem
             return;
         }
 
-        var warningsComponent = targetPlayer.GetComponent<WarningsComponent>();
+        var warningsComponent = targetPlayer.GetRequiredComponent<WarningsComponent>();
         warningsComponent.Value++;
 
         var message = Smart.Format(Messages.WarningSuccessfullyGiven, new

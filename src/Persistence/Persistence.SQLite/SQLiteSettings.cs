@@ -2,6 +2,6 @@
 
 public class SQLiteSettings
 {
-    public string DataSource { get; set; }
-    public string ConnectionString { get; set; }
+    public required string DataSource { get; set; }
+    public string? ConnectionString { get; set; }
 }

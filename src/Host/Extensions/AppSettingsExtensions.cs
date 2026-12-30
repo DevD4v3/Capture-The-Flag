@@ -8,43 +8,43 @@ public static class AppSettingsExtensions
     {
         var serverSettings = configuration
             .GetRequiredSection("ServerInfo")
-            .Get<ServerSettings>();
+            .GetRequiredSettings<ServerSettings>();
 
         var commandCooldowns = configuration
             .GetRequiredSection("CommandCooldowns")
-            .Get<CommandCooldowns>();
+            .GetRequiredSettings<CommandCooldowns>();
 
         var topPlayersSettings = configuration
             .GetRequiredSection("TopPlayers")
-            .Get<TopPlayersSettings>();
+            .GetRequiredSettings<TopPlayersSettings>();
 
         var serverOwnerSettings = configuration
             .GetRequiredSection("ServerOwner")
-            .Get<ServerOwnerSettings>();
+            .GetRequiredSettings<ServerOwnerSettings>();
 
         var flagCarrierSettings = configuration
             .GetRequiredSection("FlagCarrier")
-            .Get<FlagCarrierSettings>();
+            .GetRequiredSettings<FlagCarrierSettings>();
 
         var flagAutoReturnSettings = configuration
             .GetRequiredSection("FlagAutoReturn")
-            .Get<FlagAutoReturnSettings>();
+            .GetRequiredSettings<FlagAutoReturnSettings>();
 
         var antiCBugSettings = configuration
             .GetRequiredSection("AntiCBug")
-            .Get<AntiCBugSettings>();
+            .GetRequiredSettings<AntiCBugSettings>();
 
         var headshotSettings = configuration
             .GetRequiredSection("Headshot")
-            .Get<HeadshotSettings>();
+            .GetRequiredSettings<HeadshotSettings>();
 
         var classSelectionSettings = configuration
             .GetRequiredSection("ClassSelection")
-            .Get<ClassSelectionSettings>();
+            .GetRequiredSettings<ClassSelectionSettings>();
 
         var weaponCatalogSettings = configuration
             .GetRequiredSection("WeaponCatalog")
-            .Get<WeaponCatalogSettings>();
+            .GetRequiredSettings<WeaponCatalogSettings>();
 
         services
             .AddSingleton(serverSettings)
@@ -60,4 +60,9 @@ public static class AppSettingsExtensions
 
         return services;
     }
+
+    private static T GetRequiredSettings<T>(this IConfigurationSection section) where T : class
+        => section.Get<T>()
+            ?? throw new InvalidOperationException(
+                $"Configuration section '{section.Path}' could not be bound to '{typeof(T).Name}'.");
 }

@@ -53,7 +53,8 @@ public abstract class WeaponCatalog
     /// </summary>
     public Result<IWeapon> GetById(Weapon id)
     {
-        IWeapon weapon = _weapons.FirstOrDefault(w => w.Id == id);
+        IWeapon? weapon = _weapons.FirstOrDefault(w => w.Id == id);
+
         return weapon is null ? 
             Result.Failure(Messages.WeaponNotFound) :
             Result.Success(weapon);
@@ -66,7 +67,7 @@ public abstract class WeaponCatalog
     {
         ArgumentNullException.ThrowIfNull(weaponName);
 
-        IWeapon weapon = _weapons.FirstOrDefault(
+        IWeapon? weapon = _weapons.FirstOrDefault(
             w => w.Name.Equals(
                 weaponName,
                 StringComparison.OrdinalIgnoreCase));

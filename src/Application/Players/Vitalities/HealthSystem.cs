@@ -69,7 +69,7 @@ public class HealthSystem(
     [RequiresMinimumRole(RoleId.VIP)]
     public void RestoreHealth(Player currentPlayer)
     {
-        var waitTimeComponent = currentPlayer.GetComponent<WaitTimeComponent>();
+        var waitTimeComponent = currentPlayer.GetRequiredComponent<WaitTimeComponent>();
         if (waitTimeComponent.Value > unixTimeSeconds.Value)
         {
             var message = Smart.Format(Messages.TimeRequiredToReuseCommand, new 

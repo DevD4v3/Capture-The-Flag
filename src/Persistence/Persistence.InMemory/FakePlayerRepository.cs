@@ -32,9 +32,9 @@ internal class FakePlayerRepository(
     public bool Exists(string name)
         => players.Any(player => player.Value.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
 
-    public PlayerInfo GetOrDefault(string name)
+    public PlayerInfo? GetOrDefault(string name)
     {
-        FakePlayer fakePlayer = players
+        FakePlayer? fakePlayer = players
             .Where(player => player.Value.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
             .Select(player => player.Value)
             .FirstOrDefault();

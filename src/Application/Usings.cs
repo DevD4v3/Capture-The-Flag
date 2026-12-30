@@ -3,6 +3,7 @@ global using System.Numerics;
 global using System.Text;
 global using System.Collections;
 global using System.Globalization;
+global using System.Diagnostics.CodeAnalysis;
 global using System.Collections.Frozen;
 global using System.Text.RegularExpressions;
 global using SampSharp.Streamer.Entities;

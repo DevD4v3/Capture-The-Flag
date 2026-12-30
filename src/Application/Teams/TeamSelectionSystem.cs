@@ -6,7 +6,7 @@ public class TeamSelectionSystem(
     TeamTextDrawRenderer teamTextDrawRenderer) : ISystem
 {
     public delegate void TeamChangeEventHandler(Player player, Team selectedTeam);
-    public event TeamChangeEventHandler TeamChangeEvent;
+    public event TeamChangeEventHandler? TeamChangeEvent;
 
     [PlayerCommand("team")]
     public async Task ShowTeams(Player player)
@@ -48,7 +48,7 @@ public class TeamSelectionSystem(
         if (response.IsRightButtonOrDisconnected())
             return;
 
-        Team selectedTeam = response.Item.Tag as Team;
+        Team selectedTeam = (Team)response.Item!.Tag!;
         ChangeTeam(player, selectedTeam);
     }
 

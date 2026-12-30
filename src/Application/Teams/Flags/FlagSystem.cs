@@ -88,7 +88,7 @@ public class FlagSystem(
         Player player,
         [CommandParameter(Name = "red/blue")]string color)
     {
-        Team team = color.ToLower() switch
+        Team? team = color.ToLower() switch
         {
             "red" => Team.Alpha,
             "blue" => Team.Beta,

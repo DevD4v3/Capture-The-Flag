@@ -104,6 +104,7 @@ internal static class FakePlayerSeedData
                 SkinId = 150
             }
         ];
+
         return players.ToDictionary(player => player.Id, player => player);
     }
 }

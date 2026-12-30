@@ -7,7 +7,7 @@ public class PasswordTests
     {
         // Arrange
         var player = new PlayerInfo();
-        string password = default;
+        string password = default!;
 
         // Act
         Action act = () => player.SetPassword(password);

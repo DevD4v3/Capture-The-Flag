@@ -15,7 +15,7 @@ public class LoadTimeTests
     public void Constructor_WhenOnLoadingMapIsNull_ShouldThrowArgumentNullException()
     {
         // Arrange
-        Action onLoadingMap = default;
+        Action onLoadingMap = default!;
         static void OnLoadedMap() { }
 
         // Act
@@ -34,7 +34,7 @@ public class LoadTimeTests
     public void Constructor_WhenOnLoadedMapIsNull_ShouldThrowArgumentNullException()
     {
         // Arrange
-        Action onLoadedMap = default;
+        Action onLoadedMap = default!;
         static void OnLoadingMap() { }
 
         // Act

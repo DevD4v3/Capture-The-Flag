@@ -21,7 +21,7 @@ public class MariaDbRepositoryManager : IRepositoryManager
 
         var sqlFile = Path.Combine(
             TestPaths.Sql,
-            typeof(PersistenceMariaDBServicesExtensions).Namespace,
+            typeof(PersistenceMariaDBServicesExtensions).Namespace!,
             "sql",
             "seed_data.sql"
         );

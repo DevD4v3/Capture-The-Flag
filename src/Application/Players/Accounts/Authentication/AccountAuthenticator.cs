@@ -14,7 +14,7 @@ public class AccountAuthenticator(
             return Result.Failure();
         }
 
-        player.GetComponent<AccountComponent>().Authenticate();
+        player.GetRequiredComponent<AccountComponent>().Authenticate();
         var message = Smart.Format(Messages.CreatePlayerAccount, new { Password = enteredPassword });
         player.SendClientMessage(Color.Red, message);
         playerInfo.SetName(player.Name);
@@ -44,7 +44,7 @@ public class AccountAuthenticator(
         }
 
         player.GetComponent<FailedAttemptCountComponent>()?.Destroy();
-        player.GetComponent<AccountComponent>().Authenticate();
+        player.GetRequiredComponent<AccountComponent>().Authenticate();
         player.SendClientMessage(Color.Red, Messages.SuccessfulLogin);
         return Result.Success();
     }

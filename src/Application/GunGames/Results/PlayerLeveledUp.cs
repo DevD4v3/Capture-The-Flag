@@ -11,7 +11,7 @@ public class PlayerLeveledUp(
 
     public void Handle(KillContext context)
     {
-        var killerProgression = context.Killer.GetComponent<PlayerProgression>();
+        var killerProgression = context.Killer.GetRequiredComponent<PlayerProgression>();
         IWeapon newWeapon = weaponProgression.GetWeapon(killerProgression.WeaponLevel);
         context.Killer.RemoveWeapon(context.Reason);
         context.Killer.GiveWeapon(newWeapon.Id, IWeapon.UnlimitedAmmo);

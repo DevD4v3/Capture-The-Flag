@@ -63,7 +63,7 @@ public class MapRotationSystem(
 
     [PlayerCommand("maps")]
     [RequiresMinimumRole(RoleId.Moderator)]
-    public async Task ShowMaps(Player player, string findBy = default)
+    public async Task ShowMaps(Player player, string? findBy = default)
     {
         var listDialog = new ListDialog(string.Empty, "Select", "Close");
         IEnumerable<IMap> maps = string.IsNullOrEmpty(findBy) ?
@@ -89,7 +89,7 @@ public class MapRotationSystem(
         ListDialogResponse listDialogResponse = await dialogService.ShowAsync(player, listDialog);
         if (listDialogResponse.Response == DialogResponse.LeftButton)
         {
-            int selectedMapId = (int)listDialogResponse.Item.Tag;
+            int selectedMapId = (int)listDialogResponse.Item!.Tag!;
             IMap selectedMap = mapCollection.GetById(selectedMapId).Data;
             await ShowConfirmationDialog(player, selectedMap);
         }

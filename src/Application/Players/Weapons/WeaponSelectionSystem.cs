@@ -32,7 +32,7 @@ public class WeaponSelectionSystem(
         if (gunGameMode.IsEnabled)
             return;
 
-        var weaponSelection = player.GetComponent<WeaponSelectionComponent>();
+        var weaponSelection = player.GetRequiredComponent<WeaponSelectionComponent>();
         WeaponPack selectedWeapons = weaponSelection.SelectedWeapons;
         // Don't user foreach for performance reasons.
         // OnPlayerSpawn is invoked too often.
@@ -90,14 +90,14 @@ public class WeaponSelectionSystem(
             return;
         }
 
-        Result<IWeapon> weaponResult = weaponCatalog.GetByName(response.Item.Text);
+        Result<IWeapon> weaponResult = weaponCatalog.GetByName(response.Item!.Text);
         if (weaponResult.IsFailed)
         {
             player.SendClientMessage(Color.Red, Messages.WeaponCatalogChanged);
             return;
         }
 
-        var weaponSelection = player.GetComponent<WeaponSelectionComponent>();
+        var weaponSelection = player.GetRequiredComponent<WeaponSelectionComponent>();
         WeaponPack selectedWeapons = weaponSelection.SelectedWeapons;
         IWeapon weaponSelectedFromDialog = weaponResult.Data;
         if (selectedWeapons.Exists(weaponSelectedFromDialog))
@@ -126,7 +126,7 @@ public class WeaponSelectionSystem(
             return;
         }
 
-        var weaponSelection = player.GetComponent<WeaponSelectionComponent>();
+        var weaponSelection = player.GetRequiredComponent<WeaponSelectionComponent>();
         WeaponPack selectedWeapons = weaponSelection.SelectedWeapons;
         if (selectedWeapons.IsEmpty())
         {
@@ -148,7 +148,7 @@ public class WeaponSelectionSystem(
             return;
         }
 
-        Result<IWeapon> weaponResult = weaponCatalog.GetByName(response.Item.Text);
+        Result<IWeapon> weaponResult = weaponCatalog.GetByName(response.Item!.Text);
         if (weaponResult.IsFailed)
         {
             player.SendClientMessage(Color.Red, Messages.WeaponNoLongerAvailable);

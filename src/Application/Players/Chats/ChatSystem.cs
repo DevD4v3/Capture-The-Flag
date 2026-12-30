@@ -25,7 +25,7 @@ public class ChatSystem(FrozenDictionary<char, IChatMessage> chats) : ISystem
         }
 
         char identifier = text[0];
-        if (chats.TryGetValue(identifier, out IChatMessage chatMessage)) 
+        if (chats.TryGetValue(identifier, out IChatMessage? chatMessage)) 
         {
             PlayerInfo sender = player.GetRequiredInfo();
             ReplaceFirstCharacter(text, newCharacter: ' ');
@@ -33,6 +33,7 @@ public class ChatSystem(FrozenDictionary<char, IChatMessage> chats) : ISystem
             ReplaceFirstCharacter(text, newCharacter: identifier);
             return sendMessageByDefault;
         }
+
         return true;
     }
 

@@ -12,8 +12,8 @@ public class FakePlayer
     }
 
     public int Id { get; }
-    public string Name { get; set; }
-    public string PasswordHash { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string PasswordHash { get; set; } = string.Empty;
     public int TotalKills { get; set; }
     public int TotalDeaths { get; set; }
     public int MaxKillingSpree { get; set; }

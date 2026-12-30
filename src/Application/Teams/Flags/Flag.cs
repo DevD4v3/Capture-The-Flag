@@ -33,11 +33,12 @@ public class Flag
     /// <remarks>
     /// Returns <c>null</c> when the flag has no carrier.
     /// </remarks>
-    public Player Carrier { get; private set; }
+    public Player? Carrier { get; private set; }
 
     /// <summary>
     /// Checks if the flag has been captured by a player.
     /// </summary>
+    [MemberNotNullWhen(true, nameof(Carrier))]
     public bool HasCarrier => Carrier is not null;
 
     /// <summary>
@@ -46,7 +47,7 @@ public class Flag
     /// <remarks>
     /// If the flag is not captured, returns <c>None</c>.
     /// </remarks>
-    public string CarrierName => HasCarrier ? Carrier.Name : "None";
+    public string CarrierName => Carrier is not null ? Carrier.Name : "None";
 
     /// <summary>
     /// Marks the flag as captured by the specified player.

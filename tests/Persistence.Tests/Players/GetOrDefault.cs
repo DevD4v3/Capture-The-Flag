@@ -12,7 +12,7 @@ public class GetPlayerOrDefault
         var playerName = "moderator_player";
 
         // Act
-        PlayerInfo actual = playerRepository.GetOrDefault(playerName);
+        PlayerInfo actual = playerRepository.GetOrDefault(playerName)!;
 
         // Asserts
         actual.AccountId.Should().Be(2);
@@ -32,7 +32,7 @@ public class GetPlayerOrDefault
         var playerName = "NotFound";
 
         // Act
-        PlayerInfo actual = playerRepository.GetOrDefault(playerName);
+        PlayerInfo? actual = playerRepository.GetOrDefault(playerName);
 
         // Assert
         actual.Should().BeNull();

@@ -9,7 +9,7 @@ public static class PersistenceSQLiteServicesExtensions
     {
         var sqliteSettings = configuration
             .GetRequiredSection("SQLite")
-            .Get<SQLiteSettings>();
+            .Get<SQLiteSettings>() ?? throw new InvalidOperationException("Unable to bind SQLite configuration.");
 
         var connectionString = new SqliteConnectionStringBuilder()
         {
@@ -21,7 +21,7 @@ public static class PersistenceSQLiteServicesExtensions
                 .AddSingleton<IPlayerRepository, PlayerRepository>()
                 .AddSingleton<ITopPlayersRepository, TopPlayersRepository>();
 
-        var sqlPath = Path.Combine(sqlBasePath, typeof(PersistenceSQLiteServicesExtensions).Namespace, "sql");
+        var sqlPath = Path.Combine(sqlBasePath, typeof(PersistenceSQLiteServicesExtensions).Namespace!, "sql");
         ISqlCollection sqlCollection = new YeSqlLoader()
             .Exclude("schema.sql", "seed_data.sql")
             .LoadFromDirectories(sqlPath);

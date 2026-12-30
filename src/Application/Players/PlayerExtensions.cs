@@ -17,7 +17,7 @@ public static class PlayerExtensions
     /// </exception>
     public static PlayerInfo GetRequiredInfo(this Player player)
     {
-        AccountComponent accountComponent = player.GetComponent<AccountComponent>();
+        AccountComponent? accountComponent = player.GetComponent<AccountComponent>();
         return accountComponent?.PlayerInfo
             ?? throw new InvalidOperationException(
                 $"The player is missing the required {nameof(AccountComponent)}.");
@@ -39,7 +39,7 @@ public static class PlayerExtensions
     /// </exception>
     public static bool IsUnauthenticated(this Player player)
     {
-        AccountComponent accountComponent = player.GetComponent<AccountComponent>();
+        AccountComponent? accountComponent = player.GetComponent<AccountComponent>();
         return accountComponent?.IsUnauthenticated
             ?? throw new InvalidOperationException(
                 $"The player is missing the required {nameof(AccountComponent)}.");

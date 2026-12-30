@@ -4,7 +4,7 @@ public class CommandUsageFormatter : ICommandTextFormatter
 {
     public string FormatCommandUsage(
         string commandName,
-        string group,
+        string? group,
         CommandParameterInfo[] parameters,
         bool includeSlash = true)
     {
