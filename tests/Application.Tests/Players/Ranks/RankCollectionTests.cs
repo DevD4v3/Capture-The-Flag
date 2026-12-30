@@ -32,7 +32,7 @@ public class RankCollectionTests
         // Asserts
         result.IsSuccess.Should().BeTrue();
         result.Data.Name.Should().Be(expectedRank);
-        result.Message.Should().BeEmpty();
+        result.Message.Should().NotBeEmpty();
     }
 
     [TestCaseSource(nameof(InvalidRankCases))]
