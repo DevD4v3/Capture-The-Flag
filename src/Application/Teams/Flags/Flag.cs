@@ -47,7 +47,7 @@ public class Flag
     /// <remarks>
     /// If the flag is not captured, returns <c>None</c>.
     /// </remarks>
-    public string CarrierName => Carrier is not null ? Carrier.Name : "None";
+    public string CarrierName => HasCarrier ? Carrier.Name : "None";
 
     /// <summary>
     /// Marks the flag as captured by the specified player.
