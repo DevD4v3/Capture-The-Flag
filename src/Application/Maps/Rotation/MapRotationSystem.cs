@@ -90,7 +90,7 @@ public class MapRotationSystem(
         if (listDialogResponse.Response == DialogResponse.LeftButton)
         {
             int selectedMapId = (int)listDialogResponse.Item.Tag;
-            IMap selectedMap = mapCollection.GetById(selectedMapId).Value;
+            IMap selectedMap = mapCollection.GetById(selectedMapId).Data;
             await ShowConfirmationDialog(player, selectedMap);
         }
     }

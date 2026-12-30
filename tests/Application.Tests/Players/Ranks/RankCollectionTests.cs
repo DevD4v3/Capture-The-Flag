@@ -31,7 +31,7 @@ public class RankCollectionTests
 
         // Asserts
         result.IsSuccess.Should().BeTrue();
-        result.Value.Name.Should().Be(expectedRank);
+        result.Data.Name.Should().Be(expectedRank);
         result.Message.Should().BeEmpty();
     }
 
@@ -62,7 +62,7 @@ public class RankCollectionTests
 
         // Asserts
         result.IsSuccess.Should().BeTrue();
-        result.Value.Name.Should().Be(expectedNextRank);
+        result.Data.Name.Should().Be(expectedNextRank);
     }
 
     [Test]
@@ -77,7 +77,7 @@ public class RankCollectionTests
 
         // Asserts
         result.IsSuccess.Should().BeTrue();
-        result.Value.Name.Should().Be(expectedNextRank);
+        result.Data.Name.Should().Be(expectedNextRank);
     }
 
     [Test]
@@ -105,6 +105,6 @@ public class RankCollectionTests
 
         // Asserts
         result.IsSuccess.Should().BeTrue();
-        result.Value.Id.Should().Be(rank.ExpectedRankId);
+        result.Data.Id.Should().Be(rank.ExpectedRankId);
     }
 }

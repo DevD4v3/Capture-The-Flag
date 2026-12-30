@@ -15,7 +15,7 @@ public class MaxTopPlayersTests
 
         // Asserts
         result.IsSuccess.Should().BeTrue();
-        result.Value.Value.Should().Be(value);
+        result.Data.Value.Should().Be(value);
     }
 
     [TestCase(0)]

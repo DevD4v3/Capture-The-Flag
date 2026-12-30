@@ -30,7 +30,7 @@ public class WeaponCatalogTests
 
         // Assert
         result.IsSuccess.Should().BeTrue();
-        result.Value.Id.Should().Be(expectedWeaponId);
+        result.Data.Id.Should().Be(expectedWeaponId);
     }
 
     [TestCase("")]
@@ -81,6 +81,6 @@ public class WeaponCatalogTests
 
         // Assert
         result.IsSuccess.Should().BeTrue();
-        result.Value.Id.Should().Be(expectedWeaponId);
+        result.Data.Id.Should().Be(expectedWeaponId);
     }
 }

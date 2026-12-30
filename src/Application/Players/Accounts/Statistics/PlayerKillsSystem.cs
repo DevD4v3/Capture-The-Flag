@@ -25,7 +25,7 @@ public class PlayerKillsSystem(
             return;
         }
 
-        IRank rank = RankCollection.GetByRequiredKills(kills).Value;
+        IRank rank = RankCollection.GetByRequiredKills(kills).Data;
         if (rank.Id != targetPlayerInfo.RankId)
         {
             targetPlayerInfo.SetRank(rank.Id);

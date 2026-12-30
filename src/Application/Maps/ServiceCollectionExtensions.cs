@@ -15,7 +15,7 @@ public static class MapServicesExtensions
             {
                 var maps = sp.GetRequiredService<MapCollection>();
                 return new MapInfoService(
-                    initialMap: maps.GetById(0).Value,
+                    initialMap: maps.GetById(0).Data,
                     mapsPath: mapsPath);
             }); ;
 
