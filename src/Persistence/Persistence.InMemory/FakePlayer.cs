@@ -3,7 +3,6 @@
 public class FakePlayer
 {
     private const int NoSkin = -1;
-    public FakePlayer() => Id = PlayerIdValueGenerator.Instance.Next();
     public FakePlayer(string name, string passwordHash)
     {
         Id = PlayerIdValueGenerator.Instance.Next();
@@ -12,8 +11,8 @@ public class FakePlayer
     }
 
     public int Id { get; }
-    public string Name { get; set; } = string.Empty;
-    public string PasswordHash { get; set; } = string.Empty;
+    public string Name { get; set; }
+    public string PasswordHash { get; set; }
     public int TotalKills { get; set; }
     public int TotalDeaths { get; set; }
     public int MaxKillingSpree { get; set; }

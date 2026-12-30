@@ -7,96 +7,77 @@ internal static class FakePlayerSeedData
     /// This password is for test purposes only.
     /// </summary>
     private const string Password = "$2a$10$60QnEiafBCLfVBMfQkExVeolyBxVHWcSQKTvkxVJj9FUozRpRP/GW";
+
     public static Dictionary<int, FakePlayer> Create()
     {
         FakePlayer[] players =
         [
-            new()
+            new("Admin_Player", Password)
             {
-                Name = "Admin_Player",
-                PasswordHash = Password,
                 RoleId = RoleId.Admin,
                 RankId = RankId.Noob,
                 SkinId = 146
             },
-            new()
+            new("Moderator_Player", Password)
             {
-                Name = "Moderator_Player",
-                PasswordHash = Password,
                 RoleId = RoleId.Moderator,
                 RankId = RankId.Noob,
                 SkinId = 146
             },
-            new()
+            new("VIP_Player", Password)
             {
-                Name = "VIP_Player",
-                PasswordHash = Password,
                 RoleId = RoleId.VIP,
                 RankId = RankId.Noob,
                 SkinId = 146
             },
-            new()
+            new("Basic_Player", Password)
             {
-                Name = "Basic_Player",
-                PasswordHash = Password,
                 RoleId = RoleId.Basic,
                 RankId = RankId.Noob,
                 SkinId = 146
             },
-            new()
+            new("Basic_Player(2)", Password)
             {
-                Name = "Basic_Player(2)",
-                PasswordHash = Password,
                 RoleId = RoleId.Basic,
                 RankId = RankId.SemiAdvance,
                 TotalKills = 150,
                 MaxKillingSpree = 10,
                 SkinId = 131
             },
-            new()
+            new("Basic_Player(3)", Password)
             {
-                Name = "Basic_Player(3)",
-                PasswordHash = Password,
                 RoleId = RoleId.Basic,
                 RankId = RankId.SemiAdvance,
                 TotalKills = 160,
                 MaxKillingSpree = 15,
                 SkinId = 140
             },
-            new()
+            new("Basic_Player(4)", Password)
             {
-                Name = "Basic_Player(4)",
-                PasswordHash = Password,
                 RoleId = RoleId.Basic,
                 RankId = RankId.SemiAdvance,
                 TotalKills = 170,
                 MaxKillingSpree = 20,
                 SkinId = 137
             },
-            new()
+            new("Basic_Player(5)", Password)
             {
-                Name = "Basic_Player(5)",
-                PasswordHash = Password,
                 RoleId = RoleId.Basic,
                 RankId = RankId.Advanced,
                 TotalKills = 200,
                 MaxKillingSpree = 25,
                 SkinId = 100
             },
-            new()
+            new("Basic_Player(6)", Password)
             {
-                Name = "Basic_Player(6)",
-                PasswordHash = Password,
                 RoleId = RoleId.Basic,
                 RankId = RankId.Hitman,
                 TotalKills = 251,
                 MaxKillingSpree = 50,
                 SkinId = 98
             },
-            new()
+            new("Basic_Player(7)", Password)
             {
-                Name = "Basic_Player(7)",
-                PasswordHash = Password,
                 RoleId = RoleId.Basic,
                 RankId = RankId.Advanced,
                 TotalKills = 200,
