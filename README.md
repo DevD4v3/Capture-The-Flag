@@ -596,11 +596,12 @@ This file contains gameplay-specific configuration for the map.
 - [Portainer](https://github.com/portainer/portainer)
 
 ### DevD4v3 libraries
-- [SampSharp.MapObjects](https://github.com/DevD4v3/SampSharp.MapObjects)
-- [GameMode.Common](https://github.com/DevD4v3/GameMode.Common)
 - [DotEnv.Core](https://github.com/DevD4v3/dotenv.core)
 - [YeSql.Net](https://github.com/ose-net/yesql.net)
+- [SimpleResults](https://github.com/DevD4v3/SimpleResults) 
 - [seztion-parser](https://github.com/DevD4v3/seztion-parser)
+- [SampSharp.MapObjects](https://github.com/DevD4v3/SampSharp.MapObjects)
+- [GameMode.Common](https://github.com/DevD4v3/GameMode.Common)
   
 ### Third-party frameworks and libraries
 - [.NET SDK 10.0](https://dotnet.microsoft.com/en-us/download/dotnet)
