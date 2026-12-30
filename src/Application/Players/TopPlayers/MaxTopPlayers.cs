@@ -18,8 +18,8 @@ public class MaxTopPlayers
     public static Result<MaxTopPlayers> Create(int value)
     {
         if (value < 5 || value > 15)
-            return Result<MaxTopPlayers>.Failure(Messages.InvalidMaxTopPlayers);
+            return Result.Failure(Messages.InvalidMaxTopPlayers);
 
-        return Result<MaxTopPlayers>.Success(new MaxTopPlayers(value));
+        return Result.Success(new MaxTopPlayers(value));
     }
 }

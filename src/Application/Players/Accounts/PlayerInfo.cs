@@ -166,15 +166,15 @@ public partial class PlayerInfo
     {
         Result<Team> result = id switch
         {
-            TeamId.Alpha  => Result<Team>.Success(Team.Alpha),
-            TeamId.Beta   => Result<Team>.Success(Team.Beta),
-            TeamId.NoTeam => Result<Team>.Success(Team.None),
-            _ => Result<Team>.Failure()
+            TeamId.Alpha  => Result.Success(Team.Alpha),
+            TeamId.Beta   => Result.Success(Team.Beta),
+            TeamId.NoTeam => Result.Success(Team.None),
+            _ => Result.Failure()
         };
 
         if (result.IsSuccess)
         {
-            Team = result.Value;
+            Team = result.Data;
             return Result.Success();
         }
 
@@ -200,11 +200,11 @@ public partial class PlayerInfo
 
     public bool CanMoveUpToNextRank()
     {
-        IRank currentRank = RankCollection.GetById(RankId).Value;
+        IRank currentRank = RankCollection.GetById(RankId).Data;
         if (currentRank.IsMax())
             return false;
 
-        IRank nextRank = RankCollection.GetNextRank(RankId).Value;
+        IRank nextRank = RankCollection.GetNextRank(RankId).Data;
         return TotalKills >= nextRank.RequiredKills;
     }
 
@@ -219,7 +219,7 @@ public partial class PlayerInfo
             StatsPerRound.Coins,
             MaxRank = RankCollection.Count,
             Level = (int)RankId + 1,
-            RankName = rankResult.Value.Name
+            RankName = rankResult.Data.Name
         };
         const string message = 
             "~w~KILLS: ~y~{Kills} ~w~DEATHS: ~y~{Deaths} ~w~SPREE: ~y~{KillingSpree} " +

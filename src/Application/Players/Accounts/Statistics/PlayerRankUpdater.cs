@@ -14,7 +14,7 @@ public class PlayerRankUpdater(
         if (!playerInfo.CanMoveUpToNextRank())
             return;
 
-        IRank nextRank = RankCollection.GetNextRank(playerInfo.RankId).Value;
+        IRank nextRank = RankCollection.GetNextRank(playerInfo.RankId).Data;
         playerInfo.SetRank(nextRank.Id);
         playerRepository.UpdateRank(playerInfo);
         player.SendClientMessage(Color.Yellow, Smart.Format(Messages.NextRank, nextRank));

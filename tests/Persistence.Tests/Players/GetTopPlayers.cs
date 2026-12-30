@@ -22,7 +22,7 @@ public class GetTopPlayers
 
         // Act
         TopPlayersByTotalKills[] actual = topPlayersRepository
-            .GetByTotalKills(result.Value)
+            .GetByTotalKills(result.Data)
             .ToArray();
 
         // Assert
@@ -40,7 +40,7 @@ public class GetTopPlayers
 
         // Act
         TopPlayersByTotalKills[] actual = topPlayersRepository
-            .GetByTotalKills(result.Value)
+            .GetByTotalKills(result.Data)
             .ToArray();
 
         // Assert
@@ -67,7 +67,7 @@ public class GetTopPlayers
 
         // Act
         TopPlayersByMaxKillingSpree[] actual = topPlayersRepository
-            .GetByMaxKillingSpree(result.Value)
+            .GetByMaxKillingSpree(result.Data)
             .ToArray();
 
         // Assert
@@ -85,7 +85,7 @@ public class GetTopPlayers
 
         // Act
         TopPlayersByMaxKillingSpree[] actual = topPlayersRepository
-            .GetByMaxKillingSpree(result.Value)
+            .GetByMaxKillingSpree(result.Data)
             .ToArray();
 
         // Assert

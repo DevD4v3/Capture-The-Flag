@@ -23,10 +23,10 @@ public class MapCollection
     public Result<IMap> GetById(int id)
     {
         if (id < 0 || id >= Count)
-            return Result<IMap>.Failure(Messages.InvalidMap);
+            return Result.Failure(Messages.InvalidMap);
 
         Map map = _maps[id];
-        return Result<IMap>.Success(map);
+        return Result.Success<IMap>(map);
     }
 
     public Result<IMap> GetByName(string mapName)
@@ -34,14 +34,14 @@ public class MapCollection
         Map map = _maps
             .FirstOrDefault(map => map.Name.Equals(mapName, StringComparison.OrdinalIgnoreCase));
         return map is null ?
-            Result<IMap>.Failure(Messages.MapNotFound) :
-            Result<IMap>.Success(map);
+            Result.Failure(Messages.MapNotFound) :
+            Result.Success<IMap>(map);
     }
 
     public IMap GetNext(IMap current)
     {
         int nextMapId = (current.Id + 1) % Count;
-        return GetById(nextMapId).Value;
+        return GetById(nextMapId).Data;
     }
 
     private class Map : IMap

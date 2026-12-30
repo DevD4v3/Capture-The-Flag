@@ -28,41 +28,41 @@ public class RankCollection
     public static Result<IRank> GetById(RankId id)
     {
         if ((int)id < 0 || (int)id >= Count)
-            return Result<IRank>.Failure(Messages.InvalidRank);
+            return Result.Failure(Messages.InvalidRank);
 
         Rank rank = s_ranks[(int)id];
-        return Result<IRank>.Success(rank);
+        return Result.Success<IRank>(rank);
     }
 
     public static Result<IRank> GetByRequiredKills(int value)
     {
         if (value < 0)
-            return Result<IRank>.Failure(Messages.ValueCannotBeNegative);
+            return Result.Failure(Messages.ValueCannotBeNegative);
 
         foreach (IRank rank in s_ranks)
         {
             if (rank.IsMax())
                 break;
 
-            IRank nextRank = GetNextRank(rank.Id).Value;
+            IRank nextRank = GetNextRank(rank.Id).Data;
             if (value >= rank.RequiredKills && value < nextRank.RequiredKills)
-                return Result<IRank>.Success(rank);
+                return Result.Success(rank);
         }
 
         IRank maxRank = s_ranks[Count - 1];
-        return Result<IRank>.Success(maxRank);
+        return Result.Success(maxRank);
     }
 
     public static Result<IRank> GetNextRank(RankId previous)
     {
         if ((int)previous < 0 || (int)previous >= Count)
-            return Result<IRank>.Failure(Messages.InvalidRank);
+            return Result.Failure(Messages.InvalidRank);
 
         Rank rank = ((int)previous + 1 == Count) ? 
             Rank.None :
             s_ranks[(int)previous + 1];
 
-        return Result<IRank>.Success(rank);
+        return Result.Success<IRank>(rank);
     }
 
     private class Rank : IRank

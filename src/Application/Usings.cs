@@ -14,6 +14,7 @@ global using SampSharp.MapObjects.Abstractions;
 global using SmartFormat;
 global using SeztionParser;
 global using DotEnv.Core;
+global using SimpleResults;
 global using Microsoft.Extensions.DependencyInjection;
 
 global using GameMode.Common;

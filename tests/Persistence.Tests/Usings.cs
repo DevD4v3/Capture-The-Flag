@@ -6,6 +6,7 @@ global using Microsoft.Extensions.Configuration;
 global using MySqlConnector;
 global using Microsoft.Data.Sqlite;
 global using YeSql.Net;
+global using SimpleResults;
 global using GameMode.Common;
 global using CTF.Application.Players.Accounts;
 global using CTF.Application.Players.Accounts.Roles;

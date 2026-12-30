@@ -9,7 +9,7 @@ public class MapInfoServiceTests
     {
         // Arrange
         var expectedMap = "cs_deagle5";
-        IMap initialMap = s_maps.GetByName(expectedMap).Value;
+        IMap initialMap = s_maps.GetByName(expectedMap).Data;
 
         // Act
         var service = new MapInfoService(initialMap, TestPaths.Maps);
@@ -42,9 +42,9 @@ public class MapInfoServiceTests
     {
         // Arrange
         var expectedMap = "cs_deagle5";
-        IMap initialMap = s_maps.GetByName(expectedMap).Value;
+        IMap initialMap = s_maps.GetByName(expectedMap).Data;
         var service = new MapInfoService(initialMap, TestPaths.Maps);
-        IMap map = s_maps.GetById(expectedCurrentMap.Id).Value;
+        IMap map = s_maps.GetById(expectedCurrentMap.Id).Data;
 
         // Act
         service.Load(map);
@@ -200,7 +200,7 @@ public class MapInfoServiceTests
                 worldTime: 22);
         }
 
-        private static IMap GetMap(string name) => s_maps.GetByName(name).Value;
+        private static IMap GetMap(string name) => s_maps.GetByName(name).Data;
         IEnumerator IEnumerable.GetEnumerator()
             => this.GetEnumerator();
     }

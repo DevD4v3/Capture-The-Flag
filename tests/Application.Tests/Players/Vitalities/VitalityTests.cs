@@ -18,7 +18,7 @@ public class VitalityTests
 
         // Asserts
         result.IsSuccess.Should().BeTrue();
-        result.Value.Amount.Should().Be(amount);
+        result.Data.Amount.Should().Be(amount);
     }
 
     [TestCase(-1)]

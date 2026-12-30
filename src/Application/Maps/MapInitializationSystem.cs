@@ -17,7 +17,7 @@ public class MapInitializationSystem(
         Result<IMap> mapResult = mapCollection.GetByName(serverSettings.MapName);
         if (mapResult.IsSuccess)
         {
-            mapInfoService.Load(mapResult.Value);
+            mapInfoService.Load(mapResult.Data);
         }
 
         CurrentMap currentMap = mapInfoService.CurrentMap;

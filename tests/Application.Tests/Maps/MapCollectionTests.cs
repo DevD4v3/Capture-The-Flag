@@ -80,8 +80,8 @@ public class MapCollectionTests
 
         // Asserts
         result.IsSuccess.Should().BeTrue();
-        result.Value.Id.Should().Be(mapId);
-        result.Value.Name.Should().NotBeNullOrEmpty();
+        result.Data.Id.Should().Be(mapId);
+        result.Data.Name.Should().NotBeNullOrEmpty();
     }
 
     [Test]
@@ -112,7 +112,7 @@ public class MapCollectionTests
 
         // Asserts
         result.IsSuccess.Should().BeTrue();
-        result.Value.Name.Should().Be(expectedMapName);
+        result.Data.Name.Should().Be(expectedMapName);
     }
 
     [TestCase(0, 1)]
@@ -127,7 +127,7 @@ public class MapCollectionTests
     public void GetNext_WhenMapExists_ShouldReturnNextMap(int currentId, int expectedId)
     {
         // Arrange
-        IMap current = _maps.GetById(currentId).Value;
+        IMap current = _maps.GetById(currentId).Data;
 
         // Act
         IMap next = _maps.GetNext(current);
@@ -140,8 +140,8 @@ public class MapCollectionTests
     public void GetNext_WhenCurrentMapIsLast_ShouldWrapToFirstMap()
     {
         // Arrange
-        IMap lastMap = _maps.GetById(_maps.Count - 1).Value;
-        IMap firstMap = _maps.GetById(0).Value;
+        IMap lastMap = _maps.GetById(_maps.Count - 1).Data;
+        IMap firstMap = _maps.GetById(0).Data;
 
         // Act
         IMap next = _maps.GetNext(lastMap);

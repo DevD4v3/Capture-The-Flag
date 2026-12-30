@@ -14,7 +14,7 @@ public class TopPlayersSystem(
             return;
         }
 
-        var maxTopPlayers = result.Value;
+        var maxTopPlayers = result.Data;
         var columnHeaders = new[]
         {
             "Name",
@@ -51,7 +51,7 @@ public class TopPlayersSystem(
             return;
         }
 
-        var maxTopPlayers = result.Value;
+        var maxTopPlayers = result.Data;
         var columnHeaders = new[]
         {
             "Name",

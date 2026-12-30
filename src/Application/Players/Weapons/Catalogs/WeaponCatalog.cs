@@ -55,8 +55,8 @@ public abstract class WeaponCatalog
     {
         IWeapon weapon = _weapons.FirstOrDefault(w => w.Id == id);
         return weapon is null ? 
-            Result<IWeapon>.Failure(Messages.WeaponNotFound) :
-            Result<IWeapon>.Success(weapon);
+            Result.Failure(Messages.WeaponNotFound) :
+            Result.Success(weapon);
     }
 
     /// <summary>
@@ -72,7 +72,7 @@ public abstract class WeaponCatalog
                 StringComparison.OrdinalIgnoreCase));
 
         return weapon is null ? 
-            Result<IWeapon>.Failure(Messages.WeaponNotFound) :
-            Result<IWeapon>.Success(weapon);
+            Result.Failure(Messages.WeaponNotFound) :
+            Result.Success(weapon);
     }
 }

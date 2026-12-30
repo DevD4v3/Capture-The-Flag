@@ -8,7 +8,7 @@ public class RankTests
         // Arrange
         RankId rankId = RankId.Legendary;
         Result<IRank> result = RankCollection.GetById(rankId);
-        IRank rank = result.Value;
+        IRank rank = result.Data;
 
         // Act
         bool actual = rank.IsMax();
@@ -23,7 +23,7 @@ public class RankTests
         // Arrange
         RankId rankId = RankId.Junior;
         Result<IRank> result = RankCollection.GetById(rankId);
-        IRank rank = result.Value;
+        IRank rank = result.Data;
 
         // Act
         bool actual = rank.IsMax();
@@ -38,7 +38,7 @@ public class RankTests
         // Arrange
         RankId rankId = RankId.Junior;
         Result<IRank> result = RankCollection.GetById(rankId);
-        IRank rank = result.Value;
+        IRank rank = result.Data;
 
         // Act
         bool actual = rank.IsNotMax();
@@ -53,7 +53,7 @@ public class RankTests
         // Arrange
         RankId rankId = RankId.Legendary;
         Result<IRank> result = RankCollection.GetById(rankId);
-        IRank rank = result.Value;
+        IRank rank = result.Data;
 
         // Act
         bool actual = rank.IsNotMax();

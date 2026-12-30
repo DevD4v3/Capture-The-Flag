@@ -99,7 +99,7 @@ public class WeaponSelectionSystem(
 
         var weaponSelection = player.GetComponent<WeaponSelectionComponent>();
         WeaponPack selectedWeapons = weaponSelection.SelectedWeapons;
-        IWeapon weaponSelectedFromDialog = weaponResult.Value;
+        IWeapon weaponSelectedFromDialog = weaponResult.Data;
         if (selectedWeapons.Exists(weaponSelectedFromDialog))
         {
             var message = Smart.Format(Messages.WeaponAlreadyExists, weaponSelectedFromDialog);
@@ -155,7 +155,7 @@ public class WeaponSelectionSystem(
             return;
         }
 
-        IWeapon weaponSelectedFromDialog = weaponResult.Value;
+        IWeapon weaponSelectedFromDialog = weaponResult.Data;
         var message = Smart.Format(Messages.WeaponSuccessfullyRemoved, weaponSelectedFromDialog);
         player.SendClientMessage(Color.Red, message);
         selectedWeapons.Remove(weaponSelectedFromDialog);

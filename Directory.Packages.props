@@ -23,9 +23,10 @@
     <PackageVersion Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageVersion Include="DotEnv.Core" Version="3.1.1" />
     <PackageVersion Include="Dotenv.Extensions.Microsoft.Configuration" Version="3.1.1" />
+    <PackageVersion Include="SimpleResults" Version="4.0.0" />
     <PackageVersion Include="YeSql.Net" Version="2.1.0" />
     <PackageVersion Include="CopySqlFilesToOutputDirectory" Version="1.0.0" />
-    <PackageVersion Include="GameMode.Common" Version="1.3.1" />
+    <PackageVersion Include="GameMode.Common" Version="2.0.0" />
     <PackageVersion Include="seztion-parser" Version="3.0.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
     <PackageVersion Include="FluentAssertions" Version="[7.0.0,8.0.0)" />
