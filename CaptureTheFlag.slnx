@@ -30,10 +30,4 @@
     <Project Path="tests/Application.Tests/CTF.Application.Tests.csproj" />
     <Project Path="tests/Persistence.Tests/Persistence.Tests.csproj" />
   </Folder>
-  <Project Path="external/SampSharp/src/SampSharp.Analyzer/SampSharp.Analyzer.csproj" />
-  <Project Path="external/SampSharp/src/SampSharp.CodeFixes/SampSharp.CodeFixes.csproj" />
-  <Project Path="external/SampSharp/src/SampSharp.OpenMp.Core/SampSharp.OpenMp.Core.csproj" />
-  <Project Path="external/SampSharp/src/SampSharp.OpenMp.Entities.Commands/SampSharp.OpenMp.Entities.Commands.csproj" />
-  <Project Path="external/SampSharp/src/SampSharp.OpenMp.Entities/SampSharp.OpenMp.Entities.csproj" />
-  <Project Path="external/SampSharp/src/SampSharp.SourceGenerator/SampSharp.SourceGenerator.csproj" />
 </Solution>
