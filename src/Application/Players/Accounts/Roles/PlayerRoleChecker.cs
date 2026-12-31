@@ -2,7 +2,7 @@
 
 public class PlayerRoleChecker : IPermissionChecker
 {
-    public bool HasPermission(Player player, CommandDefinition command)
+    public bool? HasPermission(Player player, CommandDefinition command)
     {
         string? minimumRequiredRoleValue = command.GetTag("role");
         if (minimumRequiredRoleValue is null)
