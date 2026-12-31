@@ -6,6 +6,9 @@
 *.db-wal
 *.zip
 *.rar
+.env
+.env.*
+!.env.example
 ctf-gamemode-windows/
 dotnet/runtime/
 runtime/
