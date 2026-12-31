@@ -19,7 +19,6 @@ RUN dotnet restore
 
 # Copy everything else and build
 COPY ["src/", "/app/src/"]
-COPY ["external/", "/app/external/"]
 
 RUN dotnet publish -c Release -o /app/out --no-restore
 
